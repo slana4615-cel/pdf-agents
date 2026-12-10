@@ -1,0 +1,7 @@
+# Open web access, because research cannot list its sites in advance.
+# This agent is given no credentials. Whatever is mounted into its session
+# (the library records) could in principle be sent out by a page it reads.
+config:
+  type: cloud
+  networking:
+    type: unrestricted

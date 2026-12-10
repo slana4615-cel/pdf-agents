@@ -1,0 +1,18 @@
+# Source documents and everything derived from them stay local.
+*.pdf
+test-pdfs/
+library/
+library-agent/
+text/
+__pycache__/
+reports/
+
+# Unmodified vendor templates, kept for reference only.
+official-templates/
+
+# Credentials and account-specific IDs.
+.env
+claude-lock.json
+
+node_modules/
+.DS_Store
