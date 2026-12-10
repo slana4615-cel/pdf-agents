@@ -142,4 +142,3 @@ node managed-agents/ask.mjs "你的问题" --library library
 - **超过 300 页的 PDF 请先按章节拆分。**
 - **PDF、`text/`、`drafts/`、`library/` 和 `reports/` 不会进入 git**，请勿公开受版权保护的原文。
 - **文件会发给你所用的 AI 服务商**，保密材料请先确认对方的数据政策。
-- **用于比赛或课程前，请先确认相关规则是否允许使用 AI。**
