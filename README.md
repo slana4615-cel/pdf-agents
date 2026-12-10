@@ -13,7 +13,7 @@
 | `skills/pdf-to-json/find.py` | 全文搜索文字副本，返回文件和页码 |
 | `skills/pdf-to-json/todo.mjs` | 列出还没提取的 PDF，已提取的自动跳过 |
 | `skills/pdf-to-json/search.mjs` | 按关键词筛选 JSON 记录 |
-| `prompts/researcher.md` | 检索和写报告用的提示词 |
+| `skills/research-report/researcher.md` | 检索和写报告用的提示词：先查本地记录和全文，再上网 |
 | `AGENTS.md` | 写给 AI 看的操作说明 |
 
 这些脚本都不调用 AI。校验、`todo` 和 `search` 需要 Node 18 或更新版本。文字副本和全文搜索需要 Python 3 和 poppler（macOS：`brew install poppler`）；不装也能用，只是 AI 要直接读 PDF，更慢更贵，而且校验脚本无法核对引文。
@@ -36,7 +36,7 @@ node skills/pdf-to-json/validate.mjs drafts/文件名.json --text text/文件名
 
 `--text` 后面是这份 PDF 的文字副本，路径见 `text/INDEX.md`（副本和 PDF 在同名子文件夹里，以 `.md` 或 `.ocr.md` 结尾）。只有 `INDEX.md` 把这份 PDF 列在 “Files without a copy” 下面时才省略 `--text`；省略后校验脚本只检查格式，不核对任何引文。
 
-**Claude**：`skills/pdf-to-json/` 是一个完整的技能包，可以单独加载。也可以把整个仓库当作 Claude Code 插件安装（需要有这个仓库的访问权限）：
+**Claude**：`skills/pdf-to-json/` 是一个完整的技能包，可以单独加载。`skills/research-report/` 是检索技能，要和 `pdf-to-json` 放在同一个 `skills/` 文件夹下才能用它的搜索脚本。也可以把整个仓库当作 Claude Code 插件安装（需要有这个仓库的访问权限）：
 
 ```bash
 /plugin marketplace add slana4615-cel/pdf-agents
@@ -46,7 +46,7 @@ node skills/pdf-to-json/validate.mjs drafts/文件名.json --text text/文件名
 /plugin install pdf-agents@pdf-agents
 ```
 
-插件只包含技能包，不包含 `managed-agents/` 里的脚本。
+插件包含提取和检索两个技能，不包含 `managed-agents/` 里的脚本。在 Claude Code 或桌面版里用技能检索，走的是你的订阅，不花 API 额度。
 
 ## 常用命令
 

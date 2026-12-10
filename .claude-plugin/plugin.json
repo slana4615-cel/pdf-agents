@@ -1,7 +1,7 @@
 {
   "name": "pdf-agents",
-  "version": "1.0.0",
-  "description": "Extract a PDF into a JSON record with page-cited key points and word-for-word quotes, check it with a validator, and search the records and full text without AI.",
+  "version": "1.1.0",
+  "description": "Extract a PDF into a JSON record with page-cited key points and word-for-word quotes, check it with a validator, search the records and full text without AI, and answer research questions with a cited report.",
   "repository": "https://github.com/slana4615-cel/pdf-agents",
   "keywords": ["pdf", "extraction", "json", "citations", "search"]
 }
