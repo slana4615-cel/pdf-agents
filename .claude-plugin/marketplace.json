@@ -1,0 +1,11 @@
+{
+  "name": "pdf-agents",
+  "owner": { "name": "slana4615-cel" },
+  "plugins": [
+    {
+      "name": "pdf-agents",
+      "source": "./",
+      "description": "Extract a PDF into a JSON record with page-cited key points and word-for-word quotes, check it with a validator, and search the records and full text without AI."
+    }
+  ]
+}

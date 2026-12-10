@@ -7,7 +7,7 @@ description: Extract one PDF into a JSON record with a summary, key points and w
 
 Follow `extractor.md` in this folder. It tells you how to read the PDF, how to fill each field of `schema.json`, and how to finish.
 
-Files in this folder:
+Files in this folder. The commands below give bare script names; when your working directory is not this folder (for example when this skill is installed as a plugin), put this folder's full path in front of each script name. Records and text copies belong in the user's working folder, never in this one.
 
 - `extractor.md`: the instructions.
 - `schema.json`: the record format.

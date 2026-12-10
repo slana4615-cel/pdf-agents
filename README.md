@@ -36,7 +36,17 @@ node skills/pdf-to-json/validate.mjs drafts/文件名.json --text text/文件名
 
 `--text` 后面是这份 PDF 的文字副本，路径见 `text/INDEX.md`（副本和 PDF 在同名子文件夹里，以 `.md` 或 `.ocr.md` 结尾）。只有 `INDEX.md` 把这份 PDF 列在 “Files without a copy” 下面时才省略 `--text`；省略后校验脚本只检查格式，不核对任何引文。
 
-**Claude**：`skills/pdf-to-json/` 是一个完整的技能包，可以单独加载。
+**Claude**：`skills/pdf-to-json/` 是一个完整的技能包，可以单独加载。也可以把整个仓库当作 Claude Code 插件安装（需要有这个仓库的访问权限）：
+
+```bash
+/plugin marketplace add slana4615-cel/pdf-agents
+```
+
+```bash
+/plugin install pdf-agents@pdf-agents
+```
+
+插件只包含技能包，不包含 `managed-agents/` 里的脚本。
 
 ## 常用命令
 
