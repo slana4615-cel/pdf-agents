@@ -1,6 +1,9 @@
 # Open web access, because research cannot list its sites in advance.
-# This agent is given no credentials. Whatever is mounted into its session
-# (the library records) could in principle be sent out by a page it reads.
+# This agent is given no credentials, and its shell is switched off in agent.md, so nothing
+# it reads can make it run a command. What remains: the web tools send search queries and
+# page addresses to other parties, and a hostile page could try to talk the agent into
+# putting text from the mounted records into one. Mount only records you could accept
+# leaking (ask.mjs --only narrows them), or leave --library out.
 config:
   type: cloud
   networking:

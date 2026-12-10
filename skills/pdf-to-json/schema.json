@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "PDF extraction record",
-  "description": "One record per PDF. Every claim carries a page so a reader (or another AI) can check it against the source.",
+  "description": "One record per PDF. Every key point and quote carries a page so a reader (or another AI) can check it against the source.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -28,24 +28,26 @@
     "source_file": {
       "description": "File name of the PDF, without any folder path.",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^[^/\\\\]+$"
     },
     "title": {
       "description": "Title as printed in the document. null if the document has none.",
-      "type": ["string", "null"]
+      "type": ["string", "null"],
+      "minLength": 1
     },
     "authors": {
-      "description": "People or organizations named as authors. Empty if none are named.",
+      "description": "People or organizations the document names as the writers of its text (an article, book, commentary, memorial or separate opinion). Empty for a judgment, treaty or resolution, whose issuing court or organization goes in bodies, and whenever no author is named.",
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
     "date": {
-      "description": "Date of the document as stated in it: YYYY, YYYY-MM or YYYY-MM-DD. null if not stated.",
+      "description": "The date the document bears as its own, as stated in it: YYYY, YYYY-MM or YYYY-MM-DD. For a judgment or decision, the date it was given; for a treaty, the date of adoption or signature, not of entry into force; for other documents, the date of issue or publication. null if not stated or if it is unclear which of several dates is the document's own.",
       "type": ["string", "null"],
       "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
     },
     "language": {
-      "description": "Main language of the document as an ISO 639-1 code, e.g. en, fr, it, zh.",
+      "description": "Language most of the document's text is written in, as an ISO 639-1 code, e.g. en, fr, it, zh.",
       "type": ["string", "null"],
       "pattern": "^[a-z]{2,3}$"
     },
@@ -53,8 +55,9 @@
       "enum": ["treaty", "case", "un_document", "commentary", "book", "article", "memorial", "other"]
     },
     "citation": {
-      "description": "How the document identifies itself for citation (case number, UN symbol, treaty series, report citation), copied as printed. null if none is printed.",
-      "type": ["string", "null"]
+      "description": "How the document identifies itself for citation (case number, UN symbol, treaty series, report citation), copied as printed. null if none is printed. Never composed from memory of how the document is usually cited.",
+      "type": ["string", "null"],
+      "minLength": 1
     },
     "page_count": {
       "description": "Number of pages in the PDF file.",
@@ -77,7 +80,11 @@
           "heading": { "type": "string", "minLength": 1 },
           "page_start": { "$ref": "#/$defs/page" },
           "printed_page_start": { "$ref": "#/$defs/printed_page" },
-          "summary": { "type": ["string", "null"] }
+          "summary": {
+            "description": "One or two sentences on what this section says, written from its text. null when there is nothing to add to the heading.",
+            "type": ["string", "null"],
+            "minLength": 1
+          }
         }
       }
     },
@@ -96,12 +103,12 @@
       "items": { "type": "string", "minLength": 1 }
     },
     "parties": {
-      "description": "Parties to the case, treaty or agreement. Empty if not applicable.",
+      "description": "Parties to the case, treaty or agreement that the document itself names. Empty if not applicable, and empty when the document does not list them (a multilateral treaty text that prints no list of parties).",
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
     "bodies": {
-      "description": "Court, tribunal, organization or institution that issued the document. Empty if not applicable.",
+      "description": "Court, tribunal, organization or institution that issued the document, as the document names it. Empty if not applicable or not named.",
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
@@ -118,8 +125,9 @@
       "minimum": 1
     },
     "printed_page": {
-      "description": "Page number as printed on that page (e.g. \"xii\", \"382\"). null if the page shows none.",
-      "type": ["string", "null"]
+      "description": "Page number as printed on that page (e.g. \"xii\", \"382\"), read from that page's own text or image. null if the page shows none or if it was not read from the page; never worked out from the numbers of other pages.",
+      "type": ["string", "null"],
+      "minLength": 1
     },
     "located_text": {
       "type": "object",
@@ -131,7 +139,13 @@
         "printed_page": { "$ref": "#/$defs/printed_page" },
         "paragraph": {
           "description": "Paragraph, article or section number as printed (e.g. \"12\", \"Art. 98(1)\"). null if the passage has none.",
-          "type": ["string", "null"]
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "attribution": {
+          "description": "Whose words or position this is, when it is not the document speaking for itself: a separate or dissenting opinion (\"Dissenting opinion of Judge X\"), a party's argument as the document reports it (\"Applicant's submission\"), or another text the document quotes (\"Quoting Article 5 of the Y Convention\"). null when the document speaks in its own voice. Optional, so that records made before this field existed stay valid.",
+          "type": ["string", "null"],
+          "minLength": 1
         }
       }
     }
